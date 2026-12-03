@@ -3,7 +3,7 @@
 ## What it is
 Kiroween Story Forge is a single-page web app that forges short, original Halloween stories.
 The visitor picks (or randomizes) four ingredients — **setting**, **protagonist**, **item**, and **mood** —
-and the app assembles a multi-paragraph short story from hand-written story fragments, then presents it
+and the app assembles a multi-paragraph short story from pre-written story fragments, then presents it
 like a page from a haunted storybook.
 
 Built for the Kiroween hackathon, category **Costume Contest**: the UI itself is the costume.

@@ -22,7 +22,7 @@
       copyOk:       'Copied!',
       copyFail:     'Copy failed',
       emptyState:   '🕯️ Choose your ingredients above, then forge your story…',
-      footer:       'Stories are assembled from hand-written fragments — no AI runs at story time.',
+      footer:       'Stories are assembled in your browser from pre-written fragments — no AI runs at story time.',
     },
     ja: {
       title:        'キロウィン・ストーリーフォージ',
@@ -37,7 +37,7 @@
       copyOk:       'コピー完了！',
       copyFail:     'コピー失敗',
       emptyState:   '🕯️ 上の素材を選んで、物語を紡ごう…',
-      footer:       'この物語は手書きの断片から組み上げられています — 実行時にAIは動いていません。',
+      footer:       '物語は、あらかじめ用意された断片からブラウザの中で組み上げられます ― 生成時にAIは動いていません。',
     },
   };
 

@@ -1,0 +1,45 @@
+# Implementation Plan
+
+- [ ] 1. Create the page skeleton in `index.html`
+  - Semantic landmarks, decorative scene container (`aria-hidden`), header with title/tagline and language toggle
+  - Forge panel with four labelled selects and the two buttons; story article with empty state, title, body, copy button, status
+  - Use exactly the ids from the DOM contract in design.md; link `./style.css` and `./app.js` (classic script, end of body); add `<noscript>`
+  - _Requirements: 1.1, 5.1, 6.1, 7.1, 7.2, 8.2, 8.3_
+
+- [ ] 2. Author bilingual content data in `app.js`
+  - [ ] 2.1 `UI` strings for `en` and `ja` (title, tagline, labels, buttons, empty state, copy feedback, footer)
+    - _Requirements: 6.2_
+  - [ ] 2.2 `INGREDIENTS`: 6+ settings (with `detail`), 6+ protagonists, 6+ items, 4 moods, each with `label` and `phrase` in both languages
+    - _Requirements: 1.2, 3.7_
+  - [ ] 2.3 `STORY` templates for `en` and `ja`: title, opening, encounter, discovery, and per-mood twist and ending, 2+ variants each
+    - Japanese written natively, not as literal translation
+    - _Requirements: 3.2, 3.3, 3.4, 3.7_
+
+- [ ] 3. Implement the pure generator in `app.js`
+  - `pick`, `fill` (throws on unknown token), `makeSeed`, `forgeStory(selection, seed, lang)`, `storyToPlainText`
+  - Expose them on `window.StoryForge` for the smoke check
+  - _Requirements: 3.1, 3.2, 3.3, 3.5, 3.6, 6.3_
+
+- [ ] 4. Implement the DOM layer in `app.js`
+  - [ ] 4.1 `init`, option rendering, random preselection, Forge and Surprise-me handlers, `renderStory` with staggered paragraphs
+    - _Requirements: 1.3, 1.4, 2.1, 2.2, 3.1, 4.3, 4.4_
+  - [ ] 4.2 Language toggle: relabel everything, preserve selections, re-render the same story from the stored seed, update `<html lang>`
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [ ] 4.3 Copy with Clipboard API, `execCommand` fallback, and 2-second localized feedback
+    - _Requirements: 5.1, 5.2, 5.3, 5.4_
+
+- [ ] 5. Build the costume in `style.css`
+  - [ ] 5.1 Design tokens, base typography, layout (mobile-first, 720px breakpoint), focus styles
+    - _Requirements: 4.1, 4.6, 8.1, 8.4_
+  - [ ] 5.2 Night scene: sky gradient, stars, glowing moon, fog bands, bats, embers (CSS-only animation)
+    - _Requirements: 4.2_
+  - [ ] 5.3 Forge panel, buttons, select styling; story page with ornamental border, drop cap, staggered reveal, empty state
+    - _Requirements: 4.3, 4.4_
+  - [ ] 5.4 `prefers-reduced-motion` overrides
+    - _Requirements: 4.5_
+
+- [ ] 6. Verify
+  - [ ] 6.1 Smoke-check every ingredient × mood × language combination through `window.StoryForge` (paragraph count, no leftover placeholders, phrases present)
+    - _Requirements: 3.1, 3.3, 3.5_
+  - [ ] 6.2 Serve over local HTTP and confirm the three files load with no external requests
+    - _Requirements: 7.1, 7.2, 7.3_

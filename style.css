@@ -1,0 +1,815 @@
+/* ============================================================
+   KIROWEEN STORY FORGE — style.css
+   "The Costume"
+   ============================================================ */
+
+/* ── Design tokens ──────────────────────────────────────────── */
+:root {
+  --bg-deep:       #0d0716;
+  --bg-mid:        #1a0f2e;
+  --purple:        #7b2cbf;
+  --purple-soft:   #c77dff;
+  --purple-glass:  rgba(123, 44, 191, 0.18);
+  --purple-border: rgba(199, 125, 255, 0.35);
+  --orange:        #ff7b00;
+  --orange-soft:   #ffb347;
+  --orange-glow:   rgba(255, 123, 0, 0.45);
+  --bone:          #f4ecd8;
+  --bone-dim:      #c8bda6;
+  --ink:           #2a1a3a;
+  --ink-soft:      #4a3060;
+  --star-color:    rgba(244, 236, 216, 0.75);
+  --moon-color:    #ffcf7a;
+
+  /* Typography */
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+                  "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-ui:      system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+                  "Yu Gothic UI", sans-serif;
+
+  /* Spacing */
+  --space-xs:  0.375rem;
+  --space-sm:  0.75rem;
+  --space-md:  1.25rem;
+  --space-lg:  2rem;
+  --space-xl:  3rem;
+
+  /* Radii */
+  --radius-sm: 0.4rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.2rem;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Reset & base ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-deep);
+  color: var(--bone);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Utility ────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Focus styles ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--orange-soft);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   SCENE — fixed decorative background
+   ============================================================ */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Night sky gradient */
+  background:
+    radial-gradient(ellipse at 50% 0%, #1e0a3c 0%, #0d0716 60%),
+    radial-gradient(ellipse at 80% 100%, #12082a 0%, transparent 60%);
+}
+
+/* ── Stars ──────────────────────────────────────────────────── */
+.scene__stars {
+  position: absolute;
+  inset: 0;
+  /* Layered radial-gradient stars at pseudo-random positions */
+  background-image:
+    radial-gradient(1px 1px at  7%  12%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 14%  38%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 21%  7%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 28%  22%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35%  48%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42%  3%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 49%  31%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 56%  17%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(2px 2px at 63%  43%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70%  9%,  var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 77%  26%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 84%  52%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 91%  14%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95%  38%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at  3%  58%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 11%  72%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 19%  85%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 33%  67%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(2px 2px at 47%  79%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 61%  63%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 73%  88%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 87%  71%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at  5%  93%, var(--star-color) 0%, transparent 100%),
+    radial-gradient(1px 1px at 52%  94%, var(--star-color) 0%, transparent 100%);
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.6; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+/* ── Moon ───────────────────────────────────────────────────── */
+.scene__moon {
+  position: absolute;
+  top: 6%;
+  right: 12%;
+  width: clamp(60px, 10vw, 110px);
+  height: clamp(60px, 10vw, 110px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fff4c2 0%, var(--moon-color) 60%, #e8a030 100%);
+  box-shadow:
+    0 0 20px 8px rgba(255, 207, 122, 0.55),
+    0 0 60px 20px rgba(255, 150, 20, 0.30),
+    0 0 120px 50px rgba(255, 100, 0, 0.12);
+  animation: moon-pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes moon-pulse {
+  0%   { box-shadow: 0 0 20px 8px rgba(255,207,122,0.55), 0 0 60px 20px rgba(255,150,20,0.30), 0 0 120px 50px rgba(255,100,0,0.12); }
+  100% { box-shadow: 0 0 30px 14px rgba(255,207,122,0.70), 0 0 80px 30px rgba(255,150,20,0.45), 0 0 160px 70px rgba(255,100,0,0.20); }
+}
+
+/* ── Fog bands ──────────────────────────────────────────────── */
+.scene__fog {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 80px;
+  border-radius: 50%;
+  opacity: 0.12;
+  background: linear-gradient(90deg, transparent 0%, var(--purple-soft) 30%, var(--bone) 50%, var(--purple-soft) 70%, transparent 100%);
+  filter: blur(18px);
+}
+
+.scene__fog--1 {
+  top: 55%;
+  animation: fog-drift 22s linear infinite;
+}
+
+.scene__fog--2 {
+  top: 68%;
+  height: 55px;
+  opacity: 0.08;
+  animation: fog-drift 30s linear infinite reverse;
+  animation-delay: -10s;
+}
+
+@keyframes fog-drift {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(15%); }
+}
+
+/* ── Embers ─────────────────────────────────────────────────── */
+.scene__embers {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: none;
+  /* Ember particles via layered gradients rising up */
+  --e: radial-gradient(circle, var(--orange) 0%, transparent 70%);
+}
+
+.scene__embers::before,
+.scene__embers::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  box-shadow:
+     8vw 0 2px 1px var(--orange),
+    22vw 0 1px 1px var(--orange-soft),
+    40vw 0 2px 1px var(--orange),
+    58vw 0 1px 1px var(--orange-soft),
+    71vw 0 2px 1px var(--orange),
+    85vw 0 1px 1px var(--orange-soft),
+    15vw 0 1px 1px var(--orange),
+    47vw 0 2px 1px var(--orange-soft),
+    63vw 0 1px 1px var(--orange),
+    79vw 0 2px 1px var(--orange-soft);
+  animation: embers-rise 7s ease-in infinite;
+  opacity: 0;
+}
+
+.scene__embers::after {
+  animation-delay: -3.5s;
+  box-shadow:
+    12vw 0 1px 1px var(--orange-soft),
+    29vw 0 2px 1px var(--orange),
+    44vw 0 1px 1px var(--orange-soft),
+    65vw 0 2px 1px var(--orange),
+    76vw 0 1px 1px var(--orange-soft),
+    91vw 0 2px 1px var(--orange),
+    5vw  0 1px 1px var(--orange-soft),
+    53vw 0 2px 1px var(--orange),
+    38vw 0 1px 1px var(--orange-soft),
+    97vw 0 2px 1px var(--orange);
+}
+
+@keyframes embers-rise {
+  0%   { transform: translateY(0)   translateX(0);     opacity: 0; }
+  10%  { opacity: 0.8; }
+  80%  { opacity: 0.4; }
+  100% { transform: translateY(-35vh) translateX(5vw); opacity: 0; }
+}
+
+/* ── Bats ───────────────────────────────────────────────────── */
+.scene__bats {
+  position: absolute;
+  inset: 0;
+  color: var(--ink-soft);
+}
+
+.scene__bat {
+  position: absolute;
+  opacity: 0.65;
+}
+
+.scene__bat--1 {
+  width: 48px;
+  top: 18%;
+  left: -60px;
+  animation: bat-fly 20s linear infinite;
+  animation-delay: 0s;
+}
+
+.scene__bat--2 {
+  width: 36px;
+  top: 28%;
+  left: -60px;
+  animation: bat-fly 25s linear infinite;
+  animation-delay: -8s;
+}
+
+.scene__bat--3 {
+  width: 28px;
+  top: 13%;
+  left: -60px;
+  animation: bat-fly 32s linear infinite;
+  animation-delay: -18s;
+}
+
+@keyframes bat-fly {
+  0%   { transform: translateX(0)       translateY(0)     scaleX(1);  }
+  20%  { transform: translateX(20vw)    translateY(-3vh)  scaleX(1);  }
+  40%  { transform: translateX(40vw)    translateY(2vh)   scaleX(1);  }
+  50%  { transform: translateX(50vw)    translateY(0)     scaleX(1);  }
+  60%  { transform: translateX(60vw)    translateY(-2vh)  scaleX(1);  }
+  80%  { transform: translateX(80vw)    translateY(1vh)   scaleX(1);  }
+  100% { transform: translateX(calc(100vw + 60px)) translateY(0) scaleX(1); }
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.site-header,
+.site-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.site-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  background: linear-gradient(to bottom, rgba(13,7,22,0.95) 0%, transparent 100%);
+}
+
+.site-header__inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.site-header__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Site title with gradient + flicker ─────────────────────── */
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  /* Orange→purple gradient text */
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-soft) 35%, var(--purple-soft) 70%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* Candle flicker via text-shadow — not affected by text fill trick, so use filter */
+  filter: drop-shadow(0 0 8px rgba(255, 123, 0, 0.6));
+  animation: title-flicker 5s ease-in-out infinite;
+}
+
+@keyframes title-flicker {
+  0%,  100% { filter: drop-shadow(0 0 8px  rgba(255,123,0,0.6)); }
+  18%        { filter: drop-shadow(0 0 14px rgba(255,123,0,0.9)); }
+  22%        { filter: drop-shadow(0 0 5px  rgba(255,123,0,0.4)); }
+  48%        { filter: drop-shadow(0 0 12px rgba(255,123,0,0.8)); }
+  52%        { filter: drop-shadow(0 0 6px  rgba(255,123,0,0.3)); }
+  75%        { filter: drop-shadow(0 0 10px rgba(255,123,0,0.7)); }
+}
+
+.site-tagline {
+  color: var(--bone-dim);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: var(--space-xs);
+}
+
+/* ── Language toggle ─────────────────────────────────────────── */
+.lang-toggle {
+  display: flex;
+  border: 1px solid var(--purple-border);
+  border-radius: 2rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-top: var(--space-xs);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--bone-dim);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--purple);
+  color: var(--bone);
+}
+
+.lang-btn:hover:not([aria-pressed="true"]) {
+  background: var(--purple-glass);
+  color: var(--bone);
+}
+
+/* ============================================================
+   FORGE PANEL
+   ============================================================ */
+.forge-panel {
+  background: var(--purple-glass);
+  border: 1px solid var(--purple-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  /* Glass effect with solid fallback */
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 4px 24px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(199,125,255,0.15);
+}
+
+.forge-panel__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+@media (min-width: 720px) {
+  .forge-panel__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.forge-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* ── Labels ─────────────────────────────────────────────────── */
+.forge-label {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple-soft);
+}
+
+/* ── Select wrapper + custom arrow ──────────────────────────── */
+.forge-select-wrap {
+  position: relative;
+}
+
+.forge-select-wrap::after {
+  content: '▾';
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--purple-soft);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.forge-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  background: rgba(13, 7, 22, 0.75);
+  border: 1px solid var(--purple-border);
+  border-radius: var(--radius-sm);
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  padding: 0.6rem 2.2rem 0.6rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.forge-select:hover {
+  border-color: var(--purple-soft);
+}
+
+.forge-select:focus-visible {
+  outline: 2px solid var(--orange-soft);
+  outline-offset: 2px;
+  border-color: var(--orange-soft);
+  box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.25);
+}
+
+.forge-select option {
+  background: var(--bg-mid);
+  color: var(--bone);
+}
+
+/* ── Action buttons ─────────────────────────────────────────── */
+.forge-panel__actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-out), box-shadow 0.2s, background 0.2s;
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: var(--orange);
+  box-shadow: 0 0 16px var(--orange-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--orange-soft);
+  box-shadow: 0 0 28px var(--orange-glow), 0 0 8px rgba(255,179,71,0.5);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--purple-soft);
+  border-color: var(--purple-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--purple-glass);
+  border-color: var(--purple-soft);
+  color: var(--bone);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================================
+   STORY PAGE
+   ============================================================ */
+.story-page {
+  position: relative;
+  background: linear-gradient(170deg, #1a0f2e 0%, #100a22 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.6),
+    inset 0 0 60px rgba(123, 44, 191, 0.07);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ── Ornamental double border via pseudo-elements ───────────── */
+.story-page::before,
+.story-page::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: calc(var(--radius-lg) - 4px);
+}
+
+.story-page::before {
+  inset: 6px;
+  border: 1px solid rgba(199, 125, 255, 0.12);
+}
+
+.story-page::after {
+  inset: 10px;
+  border: 1px solid rgba(199, 125, 255, 0.06);
+}
+
+/* ── Corner ornaments ───────────────────────────────────────── */
+.story-page {
+  --corner-size: 18px;
+  --corner-color: rgba(255, 123, 0, 0.5);
+}
+
+/* Top-left */
+.story-page > *:first-child::before {
+  display: none; /* handled by pseudo-approach below */
+}
+
+/* We use box-shadow outlines on the story-page corners instead */
+.story-page {
+  /* Inner glow along edges */
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.6),
+    inset 0 0 60px rgba(123, 44, 191, 0.07),
+    inset  12px  12px 0 -11px var(--corner-color),
+    inset -12px  12px 0 -11px var(--corner-color),
+    inset  12px -12px 0 -11px var(--corner-color),
+    inset -12px -12px 0 -11px var(--corner-color);
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.story-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  padding: var(--space-xl) 0;
+  animation: empty-breathe 4s ease-in-out infinite;
+}
+
+@keyframes empty-breathe {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.8; }
+}
+
+/* ── Story title ─────────────────────────────────────────────── */
+.story-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--orange-soft);
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0.01em;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--purple-border);
+  animation: story-reveal 0.6s var(--ease-out) both;
+}
+
+/* ── Story body ──────────────────────────────────────────────── */
+.story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+}
+
+/* Each paragraph fades + slides in with stagger via --i */
+.story-body p {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--bone);
+  animation: story-reveal 0.55s var(--ease-out) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.18s);
+  opacity: 0;
+}
+
+@keyframes story-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Drop cap on first paragraph — English only ─────────────── */
+.story-body p:first-child::first-letter {
+  font-size: 3.4em;
+  font-weight: 700;
+  color: var(--orange);
+  float: left;
+  line-height: 0.78;
+  margin: 0.08em 0.1em 0 0;
+  font-family: var(--font-display);
+  text-shadow: 0 0 12px var(--orange-glow);
+}
+
+/* Skip drop cap for Japanese */
+:lang(ja) .story-body p:first-child::first-letter {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  float: none;
+  line-height: inherit;
+  margin: 0;
+  text-shadow: none;
+}
+
+/* ── Story actions (copy area) ───────────────────────────────── */
+.story-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--purple-border);
+  flex-wrap: wrap;
+}
+
+.btn-copy {
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+}
+
+.copy-status {
+  font-size: 0.85rem;
+  color: var(--orange-soft);
+  font-style: italic;
+  min-height: 1.2em;
+  transition: opacity 0.3s;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  text-align: center;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ============================================================
+   NOSCRIPT
+   ============================================================ */
+.noscript-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: var(--orange);
+  color: var(--ink);
+  text-align: center;
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .scene__stars,
+  .scene__moon,
+  .scene__fog,
+  .scene__embers::before,
+  .scene__embers::after,
+  .scene__bat,
+  .site-title,
+  .story-empty {
+    animation: none;
+  }
+
+  .story-body p,
+  .story-title {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 480px) {
+  .story-page {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .forge-panel {
+    padding: var(--space-md);
+  }
+
+  .forge-panel__actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (min-width: 720px) {
+  .story-body p {
+    font-size: 1.1rem;
+  }
+}

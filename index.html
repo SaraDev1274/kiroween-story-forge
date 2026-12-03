@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Forge your own Halloween short story — choose your ingredients and let the cauldron do the rest.">
+  <title>Kiroween Story Forge</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Decorative night scene (aria-hidden, CSS-animated) -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__stars"></div>
+    <div class="scene__moon"></div>
+    <div class="scene__fog scene__fog--1"></div>
+    <div class="scene__fog scene__fog--2"></div>
+    <div class="scene__embers"></div>
+    <div class="scene__bats">
+      <!-- bat 1 -->
+      <svg class="scene__bat scene__bat--1" viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M24 12 C18 4, 6 2, 0 8 C6 8, 10 12, 12 16 C14 12, 18 10, 24 12 Z" fill="currentColor"/>
+        <path d="M24 12 C30 4, 42 2, 48 8 C42 8, 38 12, 36 16 C34 12, 30 10, 24 12 Z" fill="currentColor"/>
+      </svg>
+      <!-- bat 2 -->
+      <svg class="scene__bat scene__bat--2" viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M24 12 C18 4, 6 2, 0 8 C6 8, 10 12, 12 16 C14 12, 18 10, 24 12 Z" fill="currentColor"/>
+        <path d="M24 12 C30 4, 42 2, 48 8 C42 8, 38 12, 36 16 C34 12, 30 10, 24 12 Z" fill="currentColor"/>
+      </svg>
+      <!-- bat 3 -->
+      <svg class="scene__bat scene__bat--3" viewBox="0 0 36 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M18 9 C13 3, 4 1, 0 6 C4 6, 7 9, 9 12 C11 9, 14 7, 18 9 Z" fill="currentColor"/>
+        <path d="M18 9 C23 3, 32 1, 36 6 C32 6, 29 9, 27 12 C25 9, 22 7, 18 9 Z" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__titles">
+        <h1 id="title" class="site-title"></h1>
+        <p id="tagline" class="site-tagline"></p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="lang-en" class="lang-btn" aria-pressed="true">EN</button>
+        <button id="lang-ja" class="lang-btn" aria-pressed="false">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <!-- Ingredient forge panel -->
+    <section class="forge-panel" aria-labelledby="forge-heading">
+      <h2 id="forge-heading" class="sr-only">Forge your story</h2>
+
+      <div class="forge-panel__grid">
+        <div class="forge-panel__field">
+          <label id="label-setting" for="select-setting" class="forge-label"></label>
+          <div class="forge-select-wrap">
+            <select id="select-setting" class="forge-select"></select>
+          </div>
+        </div>
+
+        <div class="forge-panel__field">
+          <label id="label-protagonist" for="select-protagonist" class="forge-label"></label>
+          <div class="forge-select-wrap">
+            <select id="select-protagonist" class="forge-select"></select>
+          </div>
+        </div>
+
+        <div class="forge-panel__field">
+          <label id="label-item" for="select-item" class="forge-label"></label>
+          <div class="forge-select-wrap">
+            <select id="select-item" class="forge-select"></select>
+          </div>
+        </div>
+
+        <div class="forge-panel__field">
+          <label id="label-mood" for="select-mood" class="forge-label"></label>
+          <div class="forge-select-wrap">
+            <select id="select-mood" class="forge-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="forge-panel__actions">
+        <button id="btn-random" type="button" class="btn-secondary"></button>
+        <button id="btn-forge" type="button" class="btn-primary"></button>
+      </div>
+    </section>
+
+    <!-- Story output -->
+    <article id="story" class="story-page" aria-live="polite">
+      <p id="story-empty" class="story-empty"></p>
+      <h2 id="story-title" class="story-title" hidden></h2>
+      <div id="story-body" class="story-body" hidden></div>
+      <div class="story-actions" hidden id="story-actions">
+        <button id="btn-copy" type="button" class="btn-secondary btn-copy" disabled></button>
+        <span id="copy-status" role="status" class="copy-status" aria-live="polite"></span>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-note" class="footer-note"></p>
+  </footer>
+
+  <noscript>
+    <div class="noscript-banner">Kiroween Story Forge needs JavaScript to forge stories. Please enable it in your browser.</div>
+  </noscript>
+
+  <script src="./app.js"></script>
+</body>
+</html>

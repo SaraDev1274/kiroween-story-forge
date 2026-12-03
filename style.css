@@ -18,6 +18,7 @@
   --bone-dim:      #c8bda6;
   --ink:           #2a1a3a;
   --ink-soft:      #4a3060;
+  --muted:         #a892c4; /* AA-contrast muted text on the dark background */
   --star-color:    rgba(244, 236, 216, 0.75);
   --moon-color:    #ffcf7a;
 
@@ -356,6 +357,14 @@ body {
   animation: title-flicker 5s ease-in-out infinite;
 }
 
+/* Japanese title: katakana runs long, so size down and avoid mid-word wraps */
+.site-title:lang(ja) {
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 @keyframes title-flicker {
   0%,  100% { filter: drop-shadow(0 0 8px  rgba(255,123,0,0.6)); }
   18%        { filter: drop-shadow(0 0 14px rgba(255,123,0,0.9)); }
@@ -628,7 +637,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: var(--ink-soft);
+  color: var(--muted);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.05rem;
@@ -740,7 +749,7 @@ body {
 
 .footer-note {
   font-size: 0.8rem;
-  color: var(--ink-soft);
+  color: var(--muted);
   font-style: italic;
 }
 

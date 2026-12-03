@@ -50,8 +50,16 @@
   - [x] 7.5 Add an inline `data:` SVG favicon in `index.html` so no `/favicon.ico` request 404s
     - _Requirements: 7.2_
 
-- [ ] 6. Verify
-  - [ ] 6.1 Smoke-check every ingredient × mood × language combination through `window.StoryForge` (paragraph count, no leftover placeholders, phrases present)
+- [x] 6. Verify
+  - [x] 6.1 Smoke-check every ingredient × mood × language combination through `window.StoryForge` (paragraph count, no leftover placeholders, phrases present)
+    - Done with `node scripts/smoke-check.js`: 10,976 stories forged, all checks passed
     - _Requirements: 3.1, 3.3, 3.5_
-  - [ ] 6.2 Serve over local HTTP and confirm the three files load with no external requests
+  - [x] 6.2 Serve over local HTTP and confirm the three files load with no external requests
+    - Done with `python3 -m http.server` + headless Chrome: only `/`, `/style.css`, `/app.js` requested, no JS errors
     - _Requirements: 7.1, 7.2, 7.3_
+
+- [x] 8. Manual polish after reading generated stories (done by hand, outside Kiro)
+  - Capitalize the first letter of titles; fix one English template that produced "arrived at at …"
+  - Normalize Japanese `threshold` (ends with に) and `nook` (bare noun phrase) so particles join correctly
+  - Raise muted text (empty state, footer) to AA contrast; size the Japanese title so it does not wrap mid-word
+  - _Requirements: 3.3, 4.6, 6.2, 8.4_

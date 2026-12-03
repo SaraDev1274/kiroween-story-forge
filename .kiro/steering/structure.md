@@ -11,6 +11,8 @@
 ├── KIRO_USAGE.md       # Honest log of how Kiro was used (commands, generated files)
 ├── WRITEUP.md          # Hackathon write-up draft
 ├── DEMO_SCRIPT.md      # Demo video script
+├── scripts/smoke-check.js   # Dependency-free Node smoke check (not part of the runtime)
+├── docs/screenshots/   # Screenshots used by README / write-up
 └── .kiro/
     ├── steering/       # product.md, tech.md, structure.md (this file)
     ├── specs/story-forge/   # requirements.md, design.md, tasks.md

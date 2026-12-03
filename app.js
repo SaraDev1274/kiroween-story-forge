@@ -70,7 +70,7 @@
         },
         nook:      {
           en: 'in the shadow of the oldest headstone, half-sunken in soft earth',
-          ja: 'もっとも古い墓石の影の下、柔らかな土に半分埋もれて',
+          ja: 'もっとも古い墓石の影',
         },
       },
       {
@@ -89,7 +89,7 @@
         },
         nook:      {
           en: 'on the mantelpiece of the cold front parlour, beneath a portrait whose eyes had been painted over',
-          ja: '冷え切った応接間の暖炉棚の上、目を塗りつぶされた肖像画の下に',
+          ja: '目を塗りつぶされた肖像画の下、冷え切った応接間の暖炉棚の上',
         },
       },
       {
@@ -107,14 +107,14 @@
           ja: '最後の小道が根と闇に溶け込んだ場所に',
         },
         nook:      {
-          en: 'wedged into a split in an ancient oak, at chest height',
-          ja: '古い樫の木の裂け目に、胸の高さのあたりに挟まって',
+          en: 'in a split in an ancient oak, at chest height',
+          ja: '胸の高さほどにある、古い樫の幹の裂け目',
         },
       },
       {
         id: 'abandoned_mill',
         label:     { en: 'Abandoned Mill',       ja: '廃れた水車小屋' },
-        phrase:    { en: 'the rust-eaten abandoned mill',   ja: '錆に喰われた廃れた水車小屋' },
+        phrase:    { en: 'the rust-eaten abandoned mill',   ja: '錆に喰われた水車小屋' },
         short:     { en: 'the mill',                        ja: '水車小屋' },
         title:     { en: 'the Abandoned Mill',              ja: '廃れた水車小屋' },
         detail:    {
@@ -127,7 +127,7 @@
         },
         nook:      {
           en: 'on the sill of the broken upper window, coated in pale dust',
-          ja: '壊れた上窓の桟の上、白い埃をまとって',
+          ja: '白い埃の積もった、壊れた上窓の桟',
         },
       },
       {
@@ -142,11 +142,11 @@
         },
         threshold: {
           en: 'at the waterline, where wet mud gave way to dry cobblestone',
-          ja: '水際に、湿った泥が乾いた石畳に変わる場所に',
+          ja: '湿った泥が乾いた石畳に変わる水際に',
         },
         nook:      {
           en: 'inside the bell tower, resting in a dry corner above the watermark',
-          ja: '鐘楼の内側、水位の跡より高い乾いた角に',
+          ja: '鐘楼の内側、水の跡よりも高い乾いた片隅',
         },
       },
       {
@@ -161,11 +161,11 @@
         },
         threshold: {
           en: 'beneath the arch of the ticket booth, its painted grin faded to a smear',
-          ja: '切符売り場のアーチの下、描かれた笑顔が滲んで消えかけていた',
+          ja: '笑顔の絵が滲んで消えかけた、切符売り場のアーチの下に',
         },
         nook:      {
           en: 'inside the prize booth, hidden under a stack of moth-eaten stuffed animals',
-          ja: '景品売り場の奥、虫食いのぬいぐるみの山の下に隠れて',
+          ja: '景品小屋の奥、虫食いのぬいぐるみの山の下',
         },
       },
       {
@@ -184,7 +184,7 @@
         },
         nook:      {
           en: 'on the highest step, directly beneath the dead lamp housing',
-          ja: '消えた灯火の真下、いちばん上の段に',
+          ja: '消えた灯火の真下、いちばん上の段',
         },
       },
     ],
@@ -221,7 +221,7 @@
       {
         id: 'vampire',
         label:  { en: 'Vampire',            ja: '吸血鬼' },
-        phrase: { en: 'the ancient vampire',    ja: '古い吸血鬼' },
+        phrase: { en: 'the ancient vampire',    ja: '年経た吸血鬼' },
         short:  { en: 'the vampire',            ja: '吸血鬼' },
         title:  { en: 'the Ancient Vampire',    ja: '吸血鬼' },
       },
@@ -332,7 +332,7 @@
       opening: [
         'Nobody ventured near {setting} after dark — not anyone who spoke of it afterwards. Yet there stood {protagonist}, {threshold}, as the last light drained from the sky. {detail}',
         'The stories about {setting} had circulated for years without a single soul bold enough to test them. On this particular October night, {protagonist} had decided that stories were only the living\'s way of warning one another. {detail}',
-        'Even the birds avoided {setting} once the sun went down. {Protagonist} had not heard that particular piece of local wisdom in time, and so arrived at {threshold} alone, lanternless, and perhaps slightly underprepared. {detail}',
+        'Even the birds avoided {setting} once the sun went down. {Protagonist} had not heard that particular piece of local wisdom in time, and so stood {threshold}, alone and perhaps slightly underprepared. {detail}',
       ],
 
       /* ── Encounter: hero moves through place, senses a presence ── */
@@ -346,14 +346,14 @@
       discovery: [
         'That was when {hero} noticed {item}, {nook}. Its surface caught what little light remained. Picking it up felt like a decision that could not be undone.',
         '{Item} was waiting {nook} — an offering, or perhaps a trap. {Hero} reached for it before reason could intervene.',
-        'The search came to an end {nook}, where {item} lay as though someone had placed it there not long ago and left in a hurry.',
+        'And there, {nook}, lay {item}, as though someone had set it down only moments ago and left in a hurry.',
       ],
 
       /* ── Twist: mood-specific ── */
       twist: {
         eerie: [
           'The moment {hero} touched {thing}, the world tipped sideways. Familiar paths rearranged themselves, and somewhere in the distance a voice called a name that only {hero} had ever known.',
-          'A coldness spread from {thing} up through the arms of {hero}, and with it came the certain knowledge that something had been watching the entire time, waiting for exactly this moment.',
+          'A coldness spread from {thing} and settled over {hero}, and with it came the certain knowledge that something had been watching the entire time, waiting for exactly this moment.',
         ],
         whimsical: [
           '{Thing} began to hum a tune that {hero} half-remembered from a dream, and then it floated gently upward, clearly expecting to be followed.',
@@ -404,21 +404,21 @@
       opening: [
         '日が落ちてから{setting}に近づく者はなかった――少なくとも、そのあとで語れる者は。それでも{protagonist}が{threshold}立っていたのは、空の最後の光が消えゆく頃のことだった。{detail}',
         '{setting}にまつわる話は何年もかけて広まっていたが、それを確かめる勇気のある者はついぞ現れなかった。この十月の夜、{protagonist}は、そういう話というのは生者が互いに発する警告にすぎないと決めた。{detail}',
-        '日没後は鳥さえも{setting}を避ける。{protagonist}がその土地の知恵を聞いたのは、すでに{threshold}立ったあとのことだった。ランタンも持たず、心構えも足りなかった。{detail}',
+        '日没後は鳥さえも{setting}を避ける。{protagonist}がその土地の知恵を聞いたのは、すでに{threshold}立ったあとのことだった。連れもなく、心構えも少しばかり足りなかった。{detail}',
       ],
 
       /* ── 遭遇：場所の奥で何かを感じる ── */
       encounter: [
         '{place}の奥深くに差し掛かったとき、{hero}は初めてそれを感じた――動く冷たさ、息をする影。その何かは、どんな訪問者よりもこの場所を知り尽くしていた。',
         '{place}の中ほどで、{hero}は足を止めた。沈黙の質が変わっていた――何かが耳を澄ますために動くのを止めたときに生まれる、あの種の沈黙に。',
-        '{hero}は{place}の中ほどまで来てしまい、引き返すには遠すぎた。{place}の何かがそれを知っているようだった。後ろの道も前の道も、どこか間違っていた。',
+        '{hero}は{place}の奥へ入り込みすぎていた。引き返すにはもう遠い。そして{place}の何かが、それを知っているようだった。来た道も行く道も、どこかが少しずつ違って見えた。',
       ],
 
       /* ── 発見：アイテムとの遭遇（{item}は初登場） ── */
       discovery: [
-        '{hero}が気づいたのはそのときだった――{nook}に{item}があった。残り少ない光を表面に受けていた。手に取ることは、取り消せない決断だと感じた。',
-        '{nook}に、{item}が待っていた。贈り物か、それとも罠か。{hero}は理性が止める前に手を伸ばした。',
-        '探索の終わりは{nook}だった。{item}は、ついさっき誰かが置いて急いで立ち去ったかのように、そこに横たわっていた。',
+        '{hero}が気づいたのはそのときだった――{nook}に、{item}があった。その表面が、残り少ない光をかすかに受けていた。手に取れば、もう後戻りはできない気がした。',
+        '{nook}で、{item}が待っていた。贈り物か、それとも罠か。{hero}は理性が止めるより先に手を伸ばしていた。',
+        'そして{nook}に、{item}はあった。ついさっき誰かがそこに置いて、急いで立ち去ったかのように。',
       ],
 
       /* ── 転換：雰囲気ごと ── */
@@ -429,14 +429,14 @@
         ],
         whimsical: [
           '{thing}は{hero}が夢でうっすら覚えているような曲を口ずさみ始め、やがてふわりと浮き上がった。明らかに、ついてきてほしそうだった。',
-          '{hero}が大いに驚いたことに、{thing}は小さく丁寧な声で話しかけてきた――見学ツアーのために来たのか、と。夜十時の案内があるらしかった。',
+          '{hero}が大いに驚いたことに、{thing}は小さく丁寧な声で話しかけてきた――見学ツアーのお客さまですか、と。どうやら夜十時の回があるらしかった。',
         ],
         melancholy: [
           '{hero}が{thing}を手にすると、その悲しみが無視できないほど伝わってきた――何十年もの間、ただわかってくれる誰かを待ち続けていた悲嘆が。',
           '{thing}が{hero}に見せたのは、今の姿ではなく、かつての姿だった。{place}に響いていた笑い声。とうの昔に老いて、忘れてしまった子供たち。',
         ],
         mischief: [
-          '{thing}は、実のところ非常に手の込んだいたずらだった。しかも仕掛けた者のタイミングは完璧で、{hero}は近所全体を起こしてしまうほど大声で叫んだ。',
+          '{thing}は、実のところ非常に手の込んだいたずらだった。しかも仕掛けた者のタイミングは完璧で、{hero}は近所じゅうを起こすほどの悲鳴をあげた。',
           '{hero}が{thing}を拾い上げた瞬間、一連の出来事が始まった。バケツが三つひっくり返り、フクロウが一羽ひどく驚き、語り継がれるたびに少しずつ盛られていく伝説が生まれた。',
         ],
       },
@@ -456,7 +456,7 @@
           '{place}に残るものを直すことも、持ち去ることもできなかった。{hero}はそのままにして生者の世界に戻り、その後何週間も、自分のものではないのに優しく感じてほしいと頼んできた悲しみを思い返した。',
         ],
         mischief: [
-          '{place}で本当に何が起きたのか{hero}が理解した頃には、仕掛けた者は三つ先の郡にいて、すでに次のいたずらの準備を始めていた。{thing}は今もマントルピースの上に証拠として鎮座している。',
+          '{place}で本当に何が起きたのか{hero}が理解した頃には、仕掛けた者は三つ先の町にいて、すでに次のいたずらの準備を始めていた。{thing}は今も、証拠として暖炉の上に鎮座している。',
           '{hero}はその後、あらゆる機会にこの話をした。自由に脚色しながら、{thing}を小道具として使って――もっとも{thing}は時折、小道具らしく振る舞うことを断固として拒否したが。',
         ],
       },
@@ -591,6 +591,8 @@
     var endingTpl   = moodEndings[seed.ending % moodEndings.length];
 
     var storyTitle = fill(titleTpl, titleVars);
+    /* Titles may start with an article form ("the Black Cat…"): capitalise the first letter */
+    storyTitle = storyTitle.charAt(0).toUpperCase() + storyTitle.slice(1);
 
     var paragraphs = [
       fill(openingTpl,   vars),

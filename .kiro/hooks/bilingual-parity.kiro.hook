@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Bilingual parity check",
+  "description": "When app.js is saved, check that every UI string, ingredient, and story template exists in both English and Japanese, and that no template uses an undefined placeholder.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "app.js"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "app.js was just edited. Review it against .kiro/steering/tech.md and .kiro/specs/story-forge/design.md and report (do not rewrite unrelated code):\n1. Any key present in UI.en but missing in UI.ja, or the reverse.\n2. Any INGREDIENTS entry missing an `en` or `ja` value for label, phrase, or detail.\n3. Any STORY beat or mood that has fewer than 2 variants in either language, or exists in only one language.\n4. Any `{placeholder}` token used in a template that forgeStory does not supply.\n5. Any story text that breaks the product tone rule (spooky, not gory; no real people or brands).\nIf everything is consistent, reply with a single line: 'Bilingual parity OK'. Otherwise list the exact fixes needed and apply only those fixes."
+  }
+}

@@ -76,6 +76,28 @@ const INGREDIENTS = {
   English phrases carry their own article so templates never produce "a old".
 - `detail` (setting only) is one sensory sentence used by the opening beat.
 
+#### Revision 2 (after first review of the generated app)
+
+The first build repeated the full phrase in every paragraph ("the storm-battered ruined lighthouse" ×4,
+"a cracked hourglass" after it was already introduced), produced ungrammatical titles from labels
+("The Night of Ruined Lighthouse"), and used location details that only fit some settings ("iron gate", "hollow root").
+Each ingredient therefore gains more forms:
+
+| field | on | purpose | example (en / ja) |
+|---|---|---|---|
+| `phrase` | all three | first mention, with article | "the storm-battered ruined lighthouse" / 「嵐に打たれた廃灯台」 |
+| `short` | all three | later mentions, definite | "the lighthouse", "the cat", "the hourglass" / 「灯台」「黒猫」「砂時計」 |
+| `title` | all three | title-case form with article for titles | "the Ruined Lighthouse", "the Black Cat", "the Cracked Hourglass" (ja: same as label) |
+| `threshold` | setting | where the protagonist stands in the opening | "at the foot of the spiral stair" / 「螺旋階段の下」 |
+| `nook` | setting | where the item is found | "on the highest step, beneath the dead lamp" / 「消えた灯火の真下、いちばん上の段」 |
+
+Template tokens: `{setting}`, `{protagonist}`, `{item}` (first mention — each used exactly once per story, in the
+opening / opening / discovery beats respectively), `{place}`, `{hero}`, `{thing}` (the `short` forms, used everywhere else),
+`{threshold}`, `{nook}`, `{detail}`. Capitalized variants (`{Hero}`, `{Thing}`) capitalize the first letter (English only).
+Title templates use `{settingTitle}`, `{protagonistTitle}`, `{itemTitle}` and must read as natural English
+(e.g. "The Black Cat and the Cracked Hourglass", "One Night at the Ruined Lighthouse").
+No template may hard-code scenery that belongs to one setting.
+
 ```js
 const STORY = {
   en: {

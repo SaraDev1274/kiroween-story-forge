@@ -38,6 +38,18 @@
   - [x] 5.4 `prefers-reduced-motion` overrides
     - _Requirements: 4.5_
 
+- [x] 7. Revision 2: fixes from the first review (see "Revision 2" in design.md)
+  - [x] 7.1 Honor the `hidden` attribute: add `[hidden] { display: none !important; }` so the empty state disappears once a story exists and the copy row is not shown before one exists
+    - _Requirements: 4.4, 5.1_
+  - [x] 7.2 Add `short`, `title`, `threshold`, `nook` forms to `INGREDIENTS` in both languages and rewrite all `STORY` templates to the Revision 2 token set (first mention once, short forms afterwards, no setting-specific scenery hard-coded in templates, natural titles)
+    - _Requirements: 3.2, 3.3, 3.7_
+  - [x] 7.3 Japanese copy polish: UI title 「キロウィン・ストーリーフォージ」, forge button 「物語を紡ぐ」, mill is 「廃れた水車小屋」 (not 工場), mood whimsical is 「ふしぎ」; keep Japanese natural, literary, and consistent in tense
+    - _Requirements: 6.2_
+  - [x] 7.4 Copy feedback restores the label in the *current* language if the language changed during the 2 seconds
+    - _Requirements: 5.3, 6.2_
+  - [x] 7.5 Add an inline `data:` SVG favicon in `index.html` so no `/favicon.ico` request 404s
+    - _Requirements: 7.2_
+
 - [ ] 6. Verify
   - [ ] 6.1 Smoke-check every ingredient × mood × language combination through `window.StoryForge` (paragraph count, no leftover placeholders, phrases present)
     - _Requirements: 3.1, 3.3, 3.5_

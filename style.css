@@ -67,6 +67,10 @@ body {
 }
 
 /* ── Utility ────────────────────────────────────────────────── */
+/* Ensure the HTML [hidden] attribute always hides its element,
+   regardless of display rules applied by other selectors. */
+[hidden] { display: none !important; }
+
 .sr-only {
   position: absolute;
   width: 1px;

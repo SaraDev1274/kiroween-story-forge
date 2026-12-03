@@ -25,88 +25,166 @@
       footer:       'Stories are assembled from hand-written fragments — no AI runs at story time.',
     },
     ja: {
-      title:        '怪ろうぃん物語の窯',
-      tagline:      '素材を選んで、呪われた物語を鍛え上げよう。',
+      title:        'キロウィン・ストーリーフォージ',
+      tagline:      '素材を選んで、呪われた物語を紡ぎ出そう。',
       labelSetting: '舞台',
       labelProtag:  '主人公',
       labelItem:    'アイテム',
       labelMood:    '雰囲気',
       btnRandom:    '🎲 おまかせ',
-      btnForge:     '🔮 物語を鍛える',
+      btnForge:     '🔮 物語を紡ぐ',
       btnCopy:      '📋 コピー',
       copyOk:       'コピー完了！',
       copyFail:     'コピー失敗',
-      emptyState:   '🕯️ 上の素材を選んで、物語を鍛えよう…',
+      emptyState:   '🕯️ 上の素材を選んで、物語を紡ごう…',
       footer:       'この物語は手書きの断片から組み上げられています — 実行時にAIは動いていません。',
     },
   };
 
   /* ============================================================
      2. INGREDIENTS
+     Fields:
+       label     — short text for <option>
+       phrase    — first-mention, with article (en) or particle framing (ja)
+       short     — later mentions, definite (en "the X", ja「Xは/を/に」ready stem)
+       title     — title-case form for use in story titles
+       detail    — (setting only) one sensory sentence used in opening beat
+       threshold — (setting only) where protagonist stands at the opening
+       nook      — (setting only) where the item is discovered
      ============================================================ */
   var INGREDIENTS = {
     setting: [
       {
         id: 'graveyard',
-        label:  { en: 'Graveyard',         ja: '墓地' },
-        phrase: { en: 'the fog-drowned graveyard',  ja: '霧に沈む墓地' },
-        detail: {
-          en: 'Cracked headstones jutted from the earth like rotten teeth, and the fog made everything beyond ten paces vanish.',
+        label:     { en: 'Graveyard',           ja: '墓地' },
+        phrase:    { en: 'the fog-drowned graveyard',       ja: '霧に沈む墓地' },
+        short:     { en: 'the graveyard',                   ja: '墓地' },
+        title:     { en: 'the Fog-Drowned Graveyard',       ja: '霧に沈む墓地' },
+        detail:    {
+          en: 'Cracked headstones jutted from the earth like rotten teeth, and the fog swallowed everything beyond ten paces.',
           ja: '割れた墓石が腐った歯のように土から突き出し、霧が十歩先のすべてを飲み込んでいた。',
+        },
+        threshold: {
+          en: 'at the rusted iron gate',
+          ja: '錆びた鉄柵のそばに',
+        },
+        nook:      {
+          en: 'in the shadow of the oldest headstone, half-sunken in soft earth',
+          ja: 'もっとも古い墓石の影の下、柔らかな土に半分埋もれて',
         },
       },
       {
         id: 'haunted_manor',
-        label:  { en: 'Haunted Manor',     ja: '呪われた屋敷' },
-        phrase: { en: 'the crumbling haunted manor', ja: '崩れゆく呪われた屋敷' },
-        detail: {
+        label:     { en: 'Haunted Manor',        ja: '呪われた屋敷' },
+        phrase:    { en: 'the crumbling haunted manor',     ja: '崩れゆく呪われた屋敷' },
+        short:     { en: 'the manor',                       ja: '屋敷' },
+        title:     { en: 'the Haunted Manor',               ja: '呪われた屋敷' },
+        detail:    {
           en: 'The manor loomed at the ridge\'s edge, every window black save one that pulsed with a faint amber glow.',
-          ja: '屋敷は尾根の縁に佇み、一枚の窓だけが琥珀色にかすかに脈打っていた。',
+          ja: '屋敷は尾根の縁にそびえ立ち、一枚の窓だけが琥珀色にかすかに脈打っていた。',
+        },
+        threshold: {
+          en: 'before the warped front door',
+          ja: 'ゆがんだ正面扉の前に',
+        },
+        nook:      {
+          en: 'on the mantelpiece of the cold front parlour, beneath a portrait whose eyes had been painted over',
+          ja: '冷え切った応接間の暖炉棚の上、目を塗りつぶされた肖像画の下に',
         },
       },
       {
         id: 'dark_forest',
-        label:  { en: 'Dark Forest',       ja: '暗い森' },
-        phrase: { en: 'the whispering dark forest',  ja: 'ささやき声の絶えない暗い森' },
-        detail: {
-          en: 'The trees pressed close, their bare branches interlocking overhead until no star could pass through.',
+        label:     { en: 'Dark Forest',          ja: '暗い森' },
+        phrase:    { en: 'the whispering dark forest',      ja: 'ささやき声の絶えない暗い森' },
+        short:     { en: 'the forest',                      ja: '森' },
+        title:     { en: 'the Whispering Forest',           ja: '暗い森' },
+        detail:    {
+          en: 'The trees pressed close, bare branches interlocking overhead until no star could pass through.',
           ja: '木々が身を寄せ合い、枝が頭上で絡み合い、星の光さえも届かなかった。',
+        },
+        threshold: {
+          en: 'where the last path dissolved into roots and darkness',
+          ja: '最後の小道が根と闇に溶け込んだ場所に',
+        },
+        nook:      {
+          en: 'wedged into a split in an ancient oak, at chest height',
+          ja: '古い樫の木の裂け目に、胸の高さのあたりに挟まって',
         },
       },
       {
         id: 'abandoned_mill',
-        label:  { en: 'Abandoned Mill',    ja: '廃工場' },
-        phrase: { en: 'the rust-eaten abandoned mill', ja: '錆に喰われた廃工場' },
-        detail: {
-          en: 'The waterwheel had not turned in forty years, yet something deep in the mill still groaned with slow, rhythmic effort.',
-          ja: '水車は四十年間止まっていた。それでも工場の奥深くで、何かがゆっくりと規則正しくうめいていた。',
+        label:     { en: 'Abandoned Mill',       ja: '廃れた水車小屋' },
+        phrase:    { en: 'the rust-eaten abandoned mill',   ja: '錆に喰われた廃れた水車小屋' },
+        short:     { en: 'the mill',                        ja: '水車小屋' },
+        title:     { en: 'the Abandoned Mill',              ja: '廃れた水車小屋' },
+        detail:    {
+          en: 'The waterwheel had not turned in forty years, yet something deep inside the mill still groaned with slow, rhythmic effort.',
+          ja: '水車は四十年間止まっていた。それでも小屋の奥深くで、何かがゆっくりと規則正しくうめき声をあげていた。',
+        },
+        threshold: {
+          en: 'at the foot of the sagging timber doorframe',
+          ja: 'たわんだ木の扉枠の下に',
+        },
+        nook:      {
+          en: 'on the sill of the broken upper window, coated in pale dust',
+          ja: '壊れた上窓の桟の上、白い埃をまとって',
         },
       },
       {
         id: 'sunken_village',
-        label:  { en: 'Sunken Village',    ja: '沈んだ村' },
-        phrase: { en: 'the half-drowned sunken village', ja: '水没した村の残骸' },
-        detail: {
+        label:     { en: 'Sunken Village',       ja: '沈んだ村' },
+        phrase:    { en: 'the half-drowned sunken village', ja: '水没した村の残骸' },
+        short:     { en: 'the village',                     ja: '村' },
+        title:     { en: 'the Sunken Village',              ja: '沈んだ村' },
+        detail:    {
           en: 'The drought had pulled the reservoir low enough to expose the old church steeple and the memory of cobblestoned streets below.',
           ja: '干ばつで貯水池の水位が下がり、古い教会の尖塔と石畳の記憶が水面から顔を出した。',
+        },
+        threshold: {
+          en: 'at the waterline, where wet mud gave way to dry cobblestone',
+          ja: '水際に、湿った泥が乾いた石畳に変わる場所に',
+        },
+        nook:      {
+          en: 'inside the bell tower, resting in a dry corner above the watermark',
+          ja: '鐘楼の内側、水位の跡より高い乾いた角に',
         },
       },
       {
         id: 'carnival',
-        label:  { en: 'Deserted Carnival', ja: '廃れた遊園地' },
-        phrase: { en: 'the long-deserted carnival grounds', ja: '廃れた遊園地の跡地' },
-        detail: {
+        label:     { en: 'Deserted Carnival',    ja: '廃れた遊園地' },
+        phrase:    { en: 'the long-deserted carnival grounds',  ja: '廃れた遊園地の跡地' },
+        short:     { en: 'the carnival',                    ja: '遊園地' },
+        title:     { en: 'the Deserted Carnival',           ja: '廃れた遊園地' },
+        detail:    {
           en: 'Rust-flecked rides stood frozen mid-motion, and somewhere a calliope piped a tune that no living hand was playing.',
           ja: '錆びた乗り物が動きの途中で止まり、どこからか誰も弾いていないカリオペの音楽が流れていた。',
+        },
+        threshold: {
+          en: 'beneath the arch of the ticket booth, its painted grin faded to a smear',
+          ja: '切符売り場のアーチの下、描かれた笑顔が滲んで消えかけていた',
+        },
+        nook:      {
+          en: 'inside the prize booth, hidden under a stack of moth-eaten stuffed animals',
+          ja: '景品売り場の奥、虫食いのぬいぐるみの山の下に隠れて',
         },
       },
       {
         id: 'lighthouse',
-        label:  { en: 'Ruined Lighthouse',  ja: '廃灯台' },
-        phrase: { en: 'the storm-battered ruined lighthouse', ja: '嵐に打たれた廃灯台' },
-        detail: {
-          en: 'The lighthouse had been dark for a decade, yet tonight its beam swept the sea as if the keeper still stood watch.',
+        label:     { en: 'Ruined Lighthouse',    ja: '廃灯台' },
+        phrase:    { en: 'the storm-battered ruined lighthouse', ja: '嵐に打たれた廃灯台' },
+        short:     { en: 'the lighthouse',                  ja: '灯台' },
+        title:     { en: 'the Ruined Lighthouse',           ja: '廃灯台' },
+        detail:    {
+          en: 'The lighthouse had been dark for a decade, yet tonight its beam swept the sea as though the keeper still stood watch.',
           ja: '灯台の灯は十年間消えていた。それでも今夜、まるで番人が見張りに立つように、光が海を照らしていた。',
+        },
+        threshold: {
+          en: 'at the foot of the spiral stair, where salt air pooled in the dark',
+          ja: '螺旋階段の下、塩気を帯びた空気が暗がりに溜まる場所に',
+        },
+        nook:      {
+          en: 'on the highest step, directly beneath the dead lamp housing',
+          ja: '消えた灯火の真下、いちばん上の段に',
         },
       },
     ],
@@ -115,37 +193,51 @@
       {
         id: 'witch',
         label:  { en: 'Witch',              ja: '魔女' },
-        phrase: { en: 'the wandering witch', ja: '彷徨う魔女' },
+        phrase: { en: 'the wandering witch',    ja: '彷徨う魔女' },
+        short:  { en: 'the witch',              ja: '魔女' },
+        title:  { en: 'the Wandering Witch',    ja: '魔女' },
       },
       {
         id: 'ghost',
         label:  { en: 'Ghost',              ja: '幽霊' },
-        phrase: { en: 'the restless ghost',  ja: '安らぎを知らない幽霊' },
+        phrase: { en: 'the restless ghost',     ja: '安らぎを知らない幽霊' },
+        short:  { en: 'the ghost',              ja: '幽霊' },
+        title:  { en: 'the Restless Ghost',     ja: '幽霊' },
       },
       {
         id: 'skeleton',
         label:  { en: 'Skeleton',           ja: '骸骨' },
-        phrase: { en: 'the dancing skeleton', ja: '踊る骸骨' },
+        phrase: { en: 'the dancing skeleton',   ja: '踊る骸骨' },
+        short:  { en: 'the skeleton',           ja: '骸骨' },
+        title:  { en: 'the Dancing Skeleton',   ja: '骸骨' },
       },
       {
         id: 'black_cat',
         label:  { en: 'Black Cat',          ja: '黒猫' },
-        phrase: { en: 'the sly black cat',   ja: '狡猾な黒猫' },
+        phrase: { en: 'the sly black cat',      ja: '狡猾な黒猫' },
+        short:  { en: 'the cat',                ja: '黒猫' },
+        title:  { en: 'the Black Cat',          ja: '黒猫' },
       },
       {
         id: 'vampire',
         label:  { en: 'Vampire',            ja: '吸血鬼' },
-        phrase: { en: 'the ancient vampire', ja: '古代の吸血鬼' },
+        phrase: { en: 'the ancient vampire',    ja: '古い吸血鬼' },
+        short:  { en: 'the vampire',            ja: '吸血鬼' },
+        title:  { en: 'the Ancient Vampire',    ja: '吸血鬼' },
       },
       {
         id: 'scarecrow',
         label:  { en: 'Scarecrow',          ja: 'かかし' },
         phrase: { en: 'the awakened scarecrow', ja: '目覚めたかかし' },
+        short:  { en: 'the scarecrow',          ja: 'かかし' },
+        title:  { en: 'the Awakened Scarecrow', ja: 'かかし' },
       },
       {
         id: 'werewolf',
         label:  { en: 'Werewolf',           ja: '狼男' },
         phrase: { en: 'the tormented werewolf', ja: '苦悩する狼男' },
+        short:  { en: 'the werewolf',           ja: '狼男' },
+        title:  { en: 'the Tormented Werewolf', ja: '狼男' },
       },
     ],
 
@@ -153,43 +245,57 @@
       {
         id: 'lantern',
         label:  { en: 'Lantern',            ja: 'ランタン' },
-        phrase: { en: 'a flickering lantern', ja: 'ちらつくランタン' },
+        phrase: { en: 'a flickering lantern',   ja: 'ちらつくランタン' },
+        short:  { en: 'the lantern',            ja: 'ランタン' },
+        title:  { en: 'the Flickering Lantern', ja: 'ランタン' },
       },
       {
         id: 'spellbook',
         label:  { en: 'Spell Book',         ja: '魔法書' },
-        phrase: { en: 'a crumbling spell book', ja: 'ぼろぼろの魔法書' },
+        phrase: { en: 'a crumbling spell book',  ja: 'ぼろぼろの魔法書' },
+        short:  { en: 'the spell book',          ja: '魔法書' },
+        title:  { en: 'the Crumbling Spell Book', ja: '魔法書' },
       },
       {
         id: 'crystal_ball',
         label:  { en: 'Crystal Ball',       ja: '水晶球' },
-        phrase: { en: 'a clouded crystal ball', ja: '曇った水晶球' },
+        phrase: { en: 'a clouded crystal ball',  ja: '曇った水晶球' },
+        short:  { en: 'the crystal ball',        ja: '水晶球' },
+        title:  { en: 'the Clouded Crystal Ball', ja: '水晶球' },
       },
       {
         id: 'silver_key',
         label:  { en: 'Silver Key',         ja: '銀の鍵' },
-        phrase: { en: 'an icy silver key',   ja: '冷たい銀の鍵' },
+        phrase: { en: 'an icy silver key',       ja: '冷たい銀の鍵' },
+        short:  { en: 'the silver key',          ja: '銀の鍵' },
+        title:  { en: 'the Silver Key',          ja: '銀の鍵' },
       },
       {
         id: 'black_rose',
         label:  { en: 'Black Rose',         ja: '黒い薔薇' },
-        phrase: { en: 'a perfect black rose', ja: '完璧な黒い薔薇' },
+        phrase: { en: 'a perfect black rose',    ja: '完璧な黒い薔薇' },
+        short:  { en: 'the black rose',          ja: '黒い薔薇' },
+        title:  { en: 'the Black Rose',          ja: '黒い薔薇' },
       },
       {
         id: 'hourglass',
         label:  { en: 'Hourglass',          ja: '砂時計' },
-        phrase: { en: 'a cracked hourglass', ja: '割れた砂時計' },
+        phrase: { en: 'a cracked hourglass',     ja: '割れた砂時計' },
+        short:  { en: 'the hourglass',           ja: '砂時計' },
+        title:  { en: 'the Cracked Hourglass',   ja: '砂時計' },
       },
       {
         id: 'mirror',
         label:  { en: 'Cursed Mirror',      ja: '呪いの鏡' },
-        phrase: { en: 'a cursed mirror',     ja: '呪いの鏡' },
+        phrase: { en: 'a cursed mirror',         ja: '呪いの鏡' },
+        short:  { en: 'the mirror',              ja: '鏡' },
+        title:  { en: 'the Cursed Mirror',       ja: '呪いの鏡' },
       },
     ],
 
     mood: [
       { id: 'eerie',      label: { en: 'Eerie',      ja: '不気味' } },
-      { id: 'whimsical',  label: { en: 'Whimsical',  ja: 'ひょうきん' } },
+      { id: 'whimsical',  label: { en: 'Whimsical',  ja: 'ふしぎ' } },
       { id: 'melancholy', label: { en: 'Melancholy',  ja: '物悲しい' } },
       { id: 'mischief',   label: { en: 'Mischief',    ja: 'いたずら' } },
     ],
@@ -197,118 +303,161 @@
 
   /* ============================================================
      3. STORY TEMPLATES
+     Token reference:
+       {setting}    — first mention of setting, with article/phrase (opening beat only)
+       {place}      — later mentions of setting (short form)
+       {protagonist}— first mention of protagonist (opening or encounter beat)
+       {hero}       — later mentions of protagonist (short form)
+       {Hero}       — later mentions, capitalised (English only)
+       {item}       — first mention of item (discovery beat only)
+       {thing}      — later mentions of item (short form)
+       {Thing}      — later mentions of item, capitalised (English only)
+       {detail}     — sensory sentence about the setting
+       {threshold}  — where the protagonist stands at the opening
+       {nook}       — where the item is found
+       {settingTitle}, {protagonistTitle}, {itemTitle} — title forms
      ============================================================ */
   var STORY = {
     en: {
+      /* ── Titles ── natural English, no "The Night of Ruined Lighthouse" ─ */
       title: [
-        'The {item} of {setting}',
-        '{Protagonist} and the {item}',
-        'The Night of {setting}',
-        'What {Protagonist} Found',
+        'One Night at {settingTitle}',
+        '{protagonistTitle} and {itemTitle}',
+        'What Was Found at {settingTitle}',
+        'The Strange Business of {itemTitle}',
+        '{protagonistTitle} at {settingTitle}',
       ],
+
+      /* ── Opening: introduces setting and protagonist (first-mention tokens) ── */
       opening: [
-        'No one visited {setting} after dark — no one who spoke of it afterwards, at least. Yet there {protagonist} stood at the iron gate as the last light drained from the sky. {detail}',
-        'The rumours about {setting} had circulated for years without a single soul brave enough to test them. On this particular October night, {protagonist} decided that rumours were only the living\'s way of warning one another. {detail}',
+        'Nobody ventured near {setting} after dark — not anyone who spoke of it afterwards. Yet there stood {protagonist}, {threshold}, as the last light drained from the sky. {detail}',
+        'The stories about {setting} had circulated for years without a single soul bold enough to test them. On this particular October night, {protagonist} had decided that stories were only the living\'s way of warning one another. {detail}',
+        'Even the birds avoided {setting} once the sun went down. {Protagonist} had not heard that particular piece of local wisdom in time, and so arrived at {threshold} alone, lanternless, and perhaps slightly underprepared. {detail}',
       ],
+
+      /* ── Encounter: hero moves through place, senses a presence ── */
       encounter: [
-        'It was deep inside {setting} that {protagonist} first sensed the other presence — a coldness that moved, a shadow that breathed. Whatever it was, it knew the terrain far better than any visitor.',
-        'Halfway through {setting}, {protagonist} stopped walking. The silence had changed quality, the way silence does when something else has stopped moving to listen.',
+        'Deep inside {place}, {hero} first sensed the other presence — a coldness that moved, a shadow that breathed. Whatever it was, it knew the terrain far better than any visitor.',
+        'Halfway through {place}, {hero} stopped walking. The silence had changed quality, the way silence does when something else has stopped moving to listen.',
+        '{Hero} had come too far into {place} to turn back comfortably, and something in {place} seemed to know it. The path behind looked subtly different from the path ahead, and both looked wrong.',
       ],
+
+      /* ── Discovery: hero finds the item ({item} first mention, {nook} used) ── */
       discovery: [
-        'That was when {protagonist} noticed {item} half-buried in the earth, its surface catching what little light remained. Picking it up felt like a decision that could not be undone.',
-        'Beneath a hollow root, {item} waited as if left there deliberately — an offering, or perhaps a trap. {Protagonist} reached for it before reason could intervene.',
+        'That was when {hero} noticed {item}, {nook}. Its surface caught what little light remained. Picking it up felt like a decision that could not be undone.',
+        '{Item} was waiting {nook} — an offering, or perhaps a trap. {Hero} reached for it before reason could intervene.',
+        'The search came to an end {nook}, where {item} lay as though someone had placed it there not long ago and left in a hurry.',
       ],
+
+      /* ── Twist: mood-specific ── */
       twist: {
         eerie: [
-          'The moment {protagonist} touched {item}, the world tipped sideways. Familiar paths rearranged themselves, and somewhere in the distance a voice called a name that only {protagonist} knew.',
-          'A coldness spread from {item} up through the arms of {protagonist}, and with it came the certain knowledge that something had been watching the entire time, waiting for exactly this moment.',
+          'The moment {hero} touched {thing}, the world tipped sideways. Familiar paths rearranged themselves, and somewhere in the distance a voice called a name that only {hero} had ever known.',
+          'A coldness spread from {thing} up through the arms of {hero}, and with it came the certain knowledge that something had been watching the entire time, waiting for exactly this moment.',
         ],
         whimsical: [
-          '{Item} began to hum a tune that {protagonist} half-remembered from a dream, and then it started to float gently upward, clearly expecting to be followed.',
-          'To the considerable surprise of {protagonist}, {item} spoke in a small, polite voice and asked whether they had come for the tour — there was apparently a ten o\'clock showing.',
+          '{Thing} began to hum a tune that {hero} half-remembered from a dream, and then it floated gently upward, clearly expecting to be followed.',
+          'To the considerable surprise of {hero}, {thing} spoke in a small, polite voice and asked whether they had come for the tour — there was apparently a ten o\'clock showing.',
         ],
         melancholy: [
-          'As {protagonist} held {item}, the sadness in it became impossible to ignore — a grief that had been waiting decades for someone to finally understand it.',
-          '{Item} showed {protagonist} not what was, but what had been: laughter in the same dark place, children who had long since grown old and forgotten.',
+          'As {hero} held {thing}, the sadness in it became impossible to ignore — a grief that had been waiting decades for someone to finally understand it.',
+          '{Thing} showed {hero} not what was, but what had been: laughter in {place}, children who had long since grown old and forgotten.',
         ],
         mischief: [
-          '{Item} was, it turned out, an extremely sophisticated practical joke, and whoever had left it there had extremely good timing, because {protagonist} screamed loud enough to wake the whole neighbourhood.',
-          'The moment {protagonist} picked up {item}, a chain of events was set in motion that would result in three overturned buckets, one very startled owl, and a legend that has been embellished slightly with every retelling.',
+          '{Thing} was, it turned out, an extremely sophisticated practical joke, and whoever had left it there had extremely good timing, because {hero} screamed loud enough to wake the whole neighbourhood.',
+          'The moment {hero} picked up {thing}, a chain of events was set in motion that would result in three overturned buckets, one very startled owl, and a legend that has been embellished slightly with every retelling.',
         ],
       },
+
+      /* ── Ending: mood-specific ── */
       ending: {
         eerie: [
-          '{Protagonist} left {setting} before dawn, carrying {item} and something else that had no name — a feeling that the boundary between then and now had developed a crack through which things occasionally passed.',
-          'By morning, {protagonist} had returned to ordinary streets and ordinary light. But the shadow of {setting} stretched further than any sun could reach, and {item} sat on the shelf and never quite stayed still.',
+          '{Hero} left {place} before dawn, carrying {thing} and something else that had no name — a feeling that the boundary between then and now had developed a crack through which things occasionally passed.',
+          'By morning, {hero} had returned to ordinary streets and ordinary light. But {place} cast a shadow further than any sun could reach, and {thing} sat on the shelf and never quite stayed still.',
         ],
         whimsical: [
-          '{Protagonist} and {item} parted ways at the edge of {setting} with an agreement to meet again next October. {Protagonist} was not entirely sure the agreement would hold, but felt strangely optimistic.',
-          'The whole affair turned out to be far less frightening and considerably more absurd than {protagonist} had anticipated, which, all things considered, was the best possible outcome.',
+          '{Hero} and {thing} parted ways at the edge of {place} with an agreement to meet again next October. {Hero} was not entirely sure the agreement would hold, but felt strangely optimistic.',
+          'The whole affair turned out to be far less frightening and considerably more absurd than {hero} had anticipated, which, all things considered, was the best possible outcome.',
         ],
         melancholy: [
-          '{Protagonist} set {item} back where it had been found, understanding at last that some things need a witness more than a rescuer. The long walk home was quiet and full of thought.',
-          'Nothing in {setting} could be fixed or carried away. {Protagonist} left it as it was, returned to the living world, and spent the following weeks remembering a sadness that did not belong to them but had asked, very gently, to be felt.',
+          '{Hero} set {thing} back where it had been found, understanding at last that some things need a witness more than a rescuer. The long walk home was quiet and full of thought.',
+          'Nothing in {place} could be fixed or carried away. {Hero} left it as it was, returned to the living world, and spent the following weeks remembering a sadness that did not belong to them but had asked, very gently, to be felt.',
         ],
         mischief: [
-          'By the time {protagonist} worked out what had actually happened in {setting}, the culprit was three counties away and had already started setting up the next one. {Item} still sits on the mantelpiece as evidence.',
-          '{Protagonist} told the story at every opportunity after that, embellishing freely, and {item} became something of a prop — though it refused, on occasion, to behave like a prop at all.',
+          'By the time {hero} worked out what had actually happened in {place}, the culprit was three counties away and had already started setting up the next one. {Thing} still sits on the mantelpiece as evidence.',
+          '{Hero} told the story at every opportunity after that, embellishing freely, and {thing} became something of a prop — though it refused, on occasion, to behave like a prop at all.',
         ],
       },
     },
 
     ja: {
+      /* ── タイトル ── */
       title: [
-        '{setting}の{item}',
-        '{protagonist}と{item}の夜',
-        '{setting}で起きたこと',
-        '{protagonist}が見つけたもの',
+        '{settingTitle}の{itemTitle}',
+        '{protagonistTitle}と{itemTitle}の夜',
+        '{settingTitle}で起きたこと',
+        '{protagonistTitle}が見つけたもの',
+        '{itemTitle}の行方',
       ],
+
+      /* ── 導入：舞台と主人公の初登場 ── */
       opening: [
-        '日が落ちてから{setting}に近づく者はいなかった——少なくとも、その後で語れる者は。それでも{protagonist}は、空から最後の光が消えゆく頃、鉄の門の前に立っていた。{detail}',
-        '{setting}にまつわる噂は何年も前から流れていたが、それを確かめる勇気を持つ者は一人もいなかった。この十月の夜、{protagonist}は噂というものが生者の互いへの警告にすぎないと決めた。{detail}',
+        '日が落ちてから{setting}に近づく者はなかった――少なくとも、そのあとで語れる者は。それでも{protagonist}が{threshold}立っていたのは、空の最後の光が消えゆく頃のことだった。{detail}',
+        '{setting}にまつわる話は何年もかけて広まっていたが、それを確かめる勇気のある者はついぞ現れなかった。この十月の夜、{protagonist}は、そういう話というのは生者が互いに発する警告にすぎないと決めた。{detail}',
+        '日没後は鳥さえも{setting}を避ける。{protagonist}がその土地の知恵を聞いたのは、すでに{threshold}立ったあとのことだった。ランタンも持たず、心構えも足りなかった。{detail}',
       ],
+
+      /* ── 遭遇：場所の奥で何かを感じる ── */
       encounter: [
-        '{setting}の奥深くに差し掛かったとき、{protagonist}は初めてそれを感じた——動く冷たさ、息をする影。その何かは、どんな訪問者よりもこの場所を知り尽くしていた。',
-        '{setting}の中ほどで、{protagonist}は足を止めた。沈黙の質が変わっていた——何かが耳を澄ますために動くのを止めたときに生まれる、あの種の沈黙に。',
+        '{place}の奥深くに差し掛かったとき、{hero}は初めてそれを感じた――動く冷たさ、息をする影。その何かは、どんな訪問者よりもこの場所を知り尽くしていた。',
+        '{place}の中ほどで、{hero}は足を止めた。沈黙の質が変わっていた――何かが耳を澄ますために動くのを止めたときに生まれる、あの種の沈黙に。',
+        '{hero}は{place}の中ほどまで来てしまい、引き返すには遠すぎた。{place}の何かがそれを知っているようだった。後ろの道も前の道も、どこか間違っていた。',
       ],
+
+      /* ── 発見：アイテムとの遭遇（{item}は初登場） ── */
       discovery: [
-        'そのとき{protagonist}は、{item}が土に半分埋まっているのに気づいた。残り少ない光を表面に受けていた。手に取ることは、取り消せない決断だと感じた。',
-        '根の空洞の下に、{item}は待っていた——まるでわざわざ置かれたように。贈り物か、罠か。{protagonist}は理性が止める前に手を伸ばした。',
+        '{hero}が気づいたのはそのときだった――{nook}に{item}があった。残り少ない光を表面に受けていた。手に取ることは、取り消せない決断だと感じた。',
+        '{nook}に、{item}が待っていた。贈り物か、それとも罠か。{hero}は理性が止める前に手を伸ばした。',
+        '探索の終わりは{nook}だった。{item}は、ついさっき誰かが置いて急いで立ち去ったかのように、そこに横たわっていた。',
       ],
+
+      /* ── 転換：雰囲気ごと ── */
       twist: {
         eerie: [
-          '{protagonist}が{item}に触れた瞬間、世界が傾いた。見慣れた道が並び替えられ、遠くから、{protagonist}だけが知っているある名前を呼ぶ声が聞こえた。',
-          '{item}から腕を伝い、{protagonist}の全身に冷たさが広がった。それとともに確信が生まれた——何かがずっと見ていた。まさにこの瞬間を待ちながら。',
+          '{hero}が{thing}に触れた瞬間、世界が傾いた。見慣れた道が並び替えられ、遠くから、{hero}だけが知っているある名前を呼ぶ声が聞こえた。',
+          '{thing}から腕を伝い、{hero}の全身に冷たさが広がった。それとともに確信が生まれた――何かがずっと見ていた。まさにこの瞬間を待ちながら。',
         ],
         whimsical: [
-          '{item}は{protagonist}が夢でうっすら覚えているような曲を口ずさみ始め、やがてふわりと浮き上がった。明らかに、ついてきてほしそうだった。',
-          '{protagonist}が大いに驚いたことに、{item}は小さく丁寧な声で話しかけてきた。見学ツアーのために来たのか、と。夜十時のガイドがあるらしかった。',
+          '{thing}は{hero}が夢でうっすら覚えているような曲を口ずさみ始め、やがてふわりと浮き上がった。明らかに、ついてきてほしそうだった。',
+          '{hero}が大いに驚いたことに、{thing}は小さく丁寧な声で話しかけてきた――見学ツアーのために来たのか、と。夜十時の案内があるらしかった。',
         ],
         melancholy: [
-          '{protagonist}が{item}を手にすると、その悲しみが無視できないほど伝わってきた——何十年もの間、わかってくれる誰かをただ待ち続けていた悲嘆が。',
-          '{item}が{protagonist}に見せたのは、今の姿ではなく、かつての姿だった。同じ暗い場所での笑い声。とうの昔に老いて、忘れてしまった子供たち。',
+          '{hero}が{thing}を手にすると、その悲しみが無視できないほど伝わってきた――何十年もの間、ただわかってくれる誰かを待ち続けていた悲嘆が。',
+          '{thing}が{hero}に見せたのは、今の姿ではなく、かつての姿だった。{place}に響いていた笑い声。とうの昔に老いて、忘れてしまった子供たち。',
         ],
         mischief: [
-          '{item}は、実のところ非常に手の込んだいたずらだった。しかも仕掛けた者のタイミングは完璧で、{protagonist}は近所全体を起こしてしまうほど大声で叫んだ。',
-          '{protagonist}が{item}を拾い上げた瞬間、一連の出来事が始まった。バケツが三つひっくり返り、フクロウが一羽ひどく驚き、語り継がれるたびに少しずつ盛られていく伝説が生まれた。',
+          '{thing}は、実のところ非常に手の込んだいたずらだった。しかも仕掛けた者のタイミングは完璧で、{hero}は近所全体を起こしてしまうほど大声で叫んだ。',
+          '{hero}が{thing}を拾い上げた瞬間、一連の出来事が始まった。バケツが三つひっくり返り、フクロウが一羽ひどく驚き、語り継がれるたびに少しずつ盛られていく伝説が生まれた。',
         ],
       },
+
+      /* ── 結末：雰囲気ごと ── */
       ending: {
         eerie: [
-          '{protagonist}は夜明け前に{setting}を後にした。{item}と、名前のない何かを持って——今と過去の境に、ものが時折通り抜ける亀裂が生まれた感覚を。',
-          '朝になると{protagonist}は日常の通りと日常の光の中に戻っていた。しかし{setting}の影はどんな太陽も届かないところまで伸び、{item}は棚の上でじっとしているようでいて、決して静止していなかった。',
+          '{hero}は夜明け前に{place}を後にした。{thing}と、名前のない何かを持って――今と過去の境に、ものが時折通り抜ける亀裂が生じた感覚を。',
+          '朝になると{hero}は日常の通りと日常の光の中に戻っていた。しかし{place}の影はどんな太陽も届かないところまで伸び、{thing}は棚の上でじっとしているようでいて、決して静止していなかった。',
         ],
         whimsical: [
-          '{protagonist}と{item}は{setting}の外れで別れを告げ、来年の十月にまた会う約束をした。{protagonist}はその約束が守られるか少々疑問だったが、なぜか妙に楽観的な気持ちだった。',
-          'この一件は{protagonist}が思っていたよりずっと恐ろしくなく、はるかに滑稽だった。それはすべてを考えれば、最良の結末と言えた。',
+          '{hero}と{thing}は{place}の外れで別れを告げ、来年の十月にまた会う約束をした。{hero}はその約束が守られるか少々疑わしかったが、なぜか妙に楽観的な気持ちだった。',
+          'この一件は{hero}が思っていたよりずっと恐ろしくなく、はるかに滑稽なものだった。すべてを考えれば、これ以上ない結末と言えた。',
         ],
         melancholy: [
-          '{protagonist}は{item}を見つけた場所に戻した。ある種のものには、救い出す者よりも、ただ証人が必要なのだと悟って。家への長い帰り道は、静かで、思いに満ちていた。',
-          '{setting}に残るものを直すことも、持ち去ることもできなかった。{protagonist}はそのままにして生者の世界に戻り、その後何週間も、自分のものではないのに優しく感じてほしいと頼んできた悲しみを思い返した。',
+          '{hero}は{thing}を見つけた場所に戻した。ある種のものには、救い出す者よりも、ただ証人が必要なのだと悟って。家への長い帰り道は、静かで、思いに満ちていた。',
+          '{place}に残るものを直すことも、持ち去ることもできなかった。{hero}はそのままにして生者の世界に戻り、その後何週間も、自分のものではないのに優しく感じてほしいと頼んできた悲しみを思い返した。',
         ],
         mischief: [
-          '{setting}で本当に何が起きたのか{protagonist}が理解した頃には、仕掛けた者は三つ先の郡にいて、すでに次のいたずらの準備を始めていた。{item}は今もマントルピースの上に証拠として鎮座している。',
-          '{protagonist}はその後、あらゆる機会にこの話をした。自由に脚色しながら、{item}を小道具として使って——もっとも{item}は時折、小道具らしく振る舞うことを断固として拒否したが。',
+          '{place}で本当に何が起きたのか{hero}が理解した頃には、仕掛けた者は三つ先の郡にいて、すでに次のいたずらの準備を始めていた。{thing}は今もマントルピースの上に証拠として鎮座している。',
+          '{hero}はその後、あらゆる機会にこの話をした。自由に脚色しながら、{thing}を小道具として使って――もっとも{thing}は時折、小道具らしく振る舞うことを断固として拒否したが。',
         ],
       },
     },
@@ -321,7 +470,7 @@
   /**
    * Pick a random integer in [0, max).
    * @param {number} max
-   * @param {function} rng - random source, default Math.random
+   * @param {function} [rng] - random source, default Math.random
    */
   function pick(max, rng) {
     rng = rng || Math.random;
@@ -329,8 +478,8 @@
   }
 
   /**
-   * Replace {token} and {Token} (capitalized first letter) in template.
-   * Throws in development when an unknown token is found.
+   * Replace {token} and {Token} (capitalised first letter) in template.
+   * Throws when an unknown token is encountered.
    * @param {string} template
    * @param {Object} vars - map of token name (lowercase) → replacement string
    */
@@ -341,8 +490,9 @@
         throw new Error('Unknown template token: ' + match);
       }
       var value = vars[lower];
-      // Capitalized token form {Token} → capitalise first letter of value
-      if (key.charAt(0) === key.charAt(0).toUpperCase() && key.charAt(0) !== key.charAt(0).toLowerCase()) {
+      // Capitalised token form {Token} → capitalise first letter of value
+      var firstChar = key.charAt(0);
+      if (firstChar === firstChar.toUpperCase() && firstChar !== firstChar.toLowerCase()) {
         return value.charAt(0).toUpperCase() + value.slice(1);
       }
       return value;
@@ -380,6 +530,21 @@
 
   /**
    * Forge a complete story.
+   *
+   * Token mapping:
+   *   {setting}         → S.phrase[lang]  (first mention, opening only)
+   *   {place}           → S.short[lang]   (later mentions)
+   *   {protagonist}     → P.phrase[lang]  (first mention, opening/encounter)
+   *   {hero} / {Hero}   → P.short[lang]   (later mentions)
+   *   {item}            → I.phrase[lang]  (first mention, discovery only)
+   *   {thing} / {Thing} → I.short[lang]   (later mentions)
+   *   {detail}          → S.detail[lang]
+   *   {threshold}       → S.threshold[lang]
+   *   {nook}            → S.nook[lang]
+   *   {settingTitle}    → S.title[lang]
+   *   {protagonistTitle}→ P.title[lang]
+   *   {itemTitle}       → I.title[lang]
+   *
    * @param {{ setting: string, protagonist: string, item: string, mood: string }} selection
    * @param {{ title, opening, encounter, discovery, twist, ending }} seed
    * @param {'en'|'ja'} lang
@@ -392,30 +557,40 @@
     var M = resolveIngredient('mood',        selection.mood);
     var L = STORY[lang];
 
+    /* Title vars — dedicated title-case forms */
+    var titleVars = {
+      settingTitle:     S.title[lang],
+      protagonistTitle: P.title[lang],
+      itemTitle:        I.title[lang],
+    };
+
+    /* Shared story vars — first-mention tokens + short forms + setting-specific nouns */
     var vars = {
+      /* First-mention (used exactly once each in designated beat) */
       setting:     S.phrase[lang],
       protagonist: P.phrase[lang],
       item:        I.phrase[lang],
+      /* Short / later-mention forms */
+      place:       S.short[lang],
+      hero:        P.short[lang],
+      thing:       I.short[lang],
+      /* Setting-specific */
       detail:      S.detail[lang],
+      threshold:   S.threshold[lang],
+      nook:        S.nook[lang],
     };
 
-    var titleTpl     = L.title[seed.title % L.title.length];
-    // For title templates, use label (title-cased short form)
-    var titleVars = {
-      setting:     S.label[lang],
-      protagonist: P.label[lang],
-      item:        I.label[lang],
-    };
-    var storyTitle   = fill(titleTpl, titleVars);
+    var titleTpl     = L.title[seed.title      % L.title.length];
+    var openingTpl   = L.opening[seed.opening  % L.opening.length];
+    var encounterTpl = L.encounter[seed.encounter % L.encounter.length];
+    var discoveryTpl = L.discovery[seed.discovery % L.discovery.length];
 
-    var openingTpl   = L.opening[seed.opening     % L.opening.length];
-    var encounterTpl = L.encounter[seed.encounter  % L.encounter.length];
-    var discoveryTpl = L.discovery[seed.discovery  % L.discovery.length];
+    var moodTwists  = L.twist[M.id];
+    var moodEndings = L.ending[M.id];
+    var twistTpl    = moodTwists[seed.twist   % moodTwists.length];
+    var endingTpl   = moodEndings[seed.ending % moodEndings.length];
 
-    var moodTwists   = L.twist[M.id];
-    var moodEndings  = L.ending[M.id];
-    var twistTpl     = moodTwists[seed.twist   % moodTwists.length];
-    var endingTpl    = moodEndings[seed.ending % moodEndings.length];
+    var storyTitle = fill(titleTpl, titleVars);
 
     var paragraphs = [
       fill(openingTpl,   vars),
@@ -438,9 +613,9 @@
 
   /* Expose pure API for smoke testing */
   window.StoryForge = {
-    INGREDIENTS:     INGREDIENTS,
-    makeSeed:        makeSeed,
-    forgeStory:      forgeStory,
+    INGREDIENTS:      INGREDIENTS,
+    makeSeed:         makeSeed,
+    forgeStory:       forgeStory,
     storyToPlainText: storyToPlainText,
   };
 
@@ -451,7 +626,7 @@
   /* ── State ────────────────────────────────────────────────── */
   var state = {
     lang:      'en',
-    selection: null,  // { setting, protagonist, item, mood }
+    selection: null,  /* { setting, protagonist, item, mood } */
     seed:      null,
     story:     null,
   };
@@ -484,11 +659,8 @@
 
   /* ── Build <option> lists ─────────────────────────────────── */
   function buildOptions(selectEl, category, lang) {
-    // Remember current selection id
     var currentId = selectEl.value;
-    // Clear
     while (selectEl.firstChild) selectEl.removeChild(selectEl.firstChild);
-    // Rebuild
     var list = INGREDIENTS[category];
     for (var i = 0; i < list.length; i++) {
       var opt = document.createElement('option');
@@ -496,7 +668,6 @@
       opt.textContent = list[i].label[lang];
       selectEl.appendChild(opt);
     }
-    // Restore or leave at first item
     if (currentId) selectEl.value = currentId;
   }
 
@@ -505,34 +676,31 @@
     state.lang = lang;
     document.documentElement.lang = lang;
 
-    // Toggle button pressed state
     el.langEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     el.langJa.setAttribute('aria-pressed', lang === 'ja' ? 'true' : 'false');
 
     var u = UI[lang];
-    el.title.textContent       = u.title;
-    el.tagline.textContent     = u.tagline;
+    el.title.textContent        = u.title;
+    el.tagline.textContent      = u.tagline;
     el.labelSetting.textContent = u.labelSetting;
     el.labelProtag.textContent  = u.labelProtag;
     el.labelItem.textContent    = u.labelItem;
     el.labelMood.textContent    = u.labelMood;
-    el.btnRandom.textContent   = u.btnRandom;
-    el.btnForge.textContent    = u.btnForge;
-    el.btnCopy.textContent     = u.btnCopy;
-    el.footerNote.textContent  = u.footer;
+    el.btnRandom.textContent    = u.btnRandom;
+    el.btnForge.textContent     = u.btnForge;
+    el.btnCopy.textContent      = u.btnCopy;
+    el.footerNote.textContent   = u.footer;
 
-    // Rebuild option labels (preserving selections)
-    buildOptions(el.selectSetting,  'setting',     lang);
-    buildOptions(el.selectProtag,   'protagonist', lang);
-    buildOptions(el.selectItem,     'item',        lang);
-    buildOptions(el.selectMood,     'mood',        lang);
+    buildOptions(el.selectSetting, 'setting',     lang);
+    buildOptions(el.selectProtag,  'protagonist', lang);
+    buildOptions(el.selectItem,    'item',        lang);
+    buildOptions(el.selectMood,    'mood',        lang);
 
-    // Update empty state text
     if (!state.story) {
       el.storyEmpty.textContent = u.emptyState;
     }
 
-    // Re-render story if one exists
+    /* Re-render the existing story in the new language */
     if (state.seed && state.selection) {
       state.story = forgeStory(state.selection, state.seed, lang);
       renderStory(state.story);
@@ -541,32 +709,26 @@
 
   /* ── Render story ─────────────────────────────────────────── */
   function renderStory(story) {
-    // Show/hide elements
-    el.storyEmpty.hidden = true;
-    el.storyTitle.hidden = false;
-    el.storyBody.hidden  = false;
-    el.storyActions.hidden = false;
+    el.storyEmpty.hidden       = true;
+    el.storyTitle.hidden       = false;
+    el.storyBody.hidden        = false;
+    el.storyActions.hidden     = false;
 
-    // Title
     el.storyTitle.textContent = story.title;
 
-    // Paragraphs — clear and rebuild
     while (el.storyBody.firstChild) el.storyBody.removeChild(el.storyBody.firstChild);
     for (var i = 0; i < story.paragraphs.length; i++) {
       var p = document.createElement('p');
       p.textContent = story.paragraphs[i];
       p.style.setProperty('--i', String(i));
-      // Force animation replay by removing and re-appending
       el.storyBody.appendChild(p);
     }
 
-    // Force animation restart on title
+    /* Force animation restart on title */
     el.storyTitle.style.animation = 'none';
-    // eslint-disable-next-line no-unused-expressions
-    el.storyTitle.offsetHeight; // reflow
+    void el.storyTitle.offsetHeight; /* reflow */
     el.storyTitle.style.animation = '';
 
-    // Enable copy
     el.btnCopy.disabled = false;
   }
 
@@ -580,7 +742,7 @@
     };
   }
 
-  /* ── Forge action ────────────────────────────────────────── */
+  /* ── Forge action ─────────────────────────────────────────── */
   function doForge() {
     state.selection = readSelection();
     state.seed      = makeSeed();
@@ -588,35 +750,39 @@
     renderStory(state.story);
   }
 
-  /* ── Surprise me ─────────────────────────────────────────── */
+  /* ── Surprise me ──────────────────────────────────────────── */
   function doRandom() {
-    el.selectSetting.selectedIndex  = pick(el.selectSetting.options.length);
-    el.selectProtag.selectedIndex   = pick(el.selectProtag.options.length);
-    el.selectItem.selectedIndex     = pick(el.selectItem.options.length);
-    el.selectMood.selectedIndex     = pick(el.selectMood.options.length);
+    el.selectSetting.selectedIndex = pick(el.selectSetting.options.length);
+    el.selectProtag.selectedIndex  = pick(el.selectProtag.options.length);
+    el.selectItem.selectedIndex    = pick(el.selectItem.options.length);
+    el.selectMood.selectedIndex    = pick(el.selectMood.options.length);
     doForge();
   }
 
-  /* ── Copy ────────────────────────────────────────────────── */
+  /* ── Copy ─────────────────────────────────────────────────── */
   function doCopy() {
     if (!state.story) return;
     var text = storyToPlainText(state.story);
-    var u = UI[state.lang];
 
     function onSuccess() {
-      el.btnCopy.textContent = u.copyOk;
+      /* Use state.lang at callback time, not at doCopy() call time */
+      var u = UI[state.lang];
+      el.btnCopy.textContent    = u.copyOk;
       el.copyStatus.textContent = u.copyOk;
       setTimeout(function () {
-        el.btnCopy.textContent = u.btnCopy;
+        var uLate = UI[state.lang];
+        el.btnCopy.textContent    = uLate.btnCopy;
         el.copyStatus.textContent = '';
       }, 2000);
     }
 
     function onFail() {
-      el.btnCopy.textContent = u.copyFail;
+      var u = UI[state.lang];
+      el.btnCopy.textContent    = u.copyFail;
       el.copyStatus.textContent = u.copyFail;
       setTimeout(function () {
-        el.btnCopy.textContent = u.btnCopy;
+        var uLate = UI[state.lang];
+        el.btnCopy.textContent    = uLate.btnCopy;
         el.copyStatus.textContent = '';
       }, 2000);
     }
@@ -626,8 +792,8 @@
         var ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        ta.style.left = '-9999px';
+        ta.style.top      = '-9999px';
+        ta.style.left     = '-9999px';
         ta.setAttribute('aria-hidden', 'true');
         document.body.appendChild(ta);
         ta.focus();
@@ -649,35 +815,31 @@
     }
   }
 
-  /* ── Init ────────────────────────────────────────────────── */
+  /* ── Init ─────────────────────────────────────────────────── */
   function init() {
-    // Build initial option lists
-    buildOptions(el.selectSetting,  'setting',     'en');
-    buildOptions(el.selectProtag,   'protagonist', 'en');
-    buildOptions(el.selectItem,     'item',        'en');
-    buildOptions(el.selectMood,     'mood',        'en');
+    buildOptions(el.selectSetting, 'setting',     'en');
+    buildOptions(el.selectProtag,  'protagonist', 'en');
+    buildOptions(el.selectItem,    'item',        'en');
+    buildOptions(el.selectMood,    'mood',        'en');
 
-    // Random preselection
+    /* Random preselection */
     el.selectSetting.selectedIndex = pick(el.selectSetting.options.length);
     el.selectProtag.selectedIndex  = pick(el.selectProtag.options.length);
     el.selectItem.selectedIndex    = pick(el.selectItem.options.length);
     el.selectMood.selectedIndex    = pick(el.selectMood.options.length);
 
-    // Apply language (also sets UI text)
     applyLanguage('en');
 
-    // Event listeners
     el.langEn.addEventListener('click', function () { applyLanguage('en'); });
     el.langJa.addEventListener('click', function () { applyLanguage('ja'); });
     el.btnForge.addEventListener('click', doForge);
     el.btnRandom.addEventListener('click', doRandom);
     el.btnCopy.addEventListener('click', doCopy);
 
-    // Disable copy until story exists
     el.btnCopy.disabled = true;
   }
 
-  /* ── Boot ──────────────────────────────────────────────────── */
+  /* ── Boot ─────────────────────────────────────────────────── */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

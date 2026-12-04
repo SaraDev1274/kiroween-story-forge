@@ -1,11 +1,9 @@
 # Kiroween Story Forge — write-up (draft for Devpost)
 
-> Draft. Fields marked **TODO** need the public URLs that do not exist yet.
-
 - **Category:** Costume Contest
-- **Repository:** TODO (public GitHub URL)
-- **Live demo:** TODO (GitHub Pages URL)
-- **Demo video:** TODO (YouTube URL)
+- **Repository:** https://github.com/SaraDev1274/kiroween-story-forge
+- **Live demo:** https://saradev1274.github.io/kiroween-story-forge/
+- **Demo video:** https://www.youtube.com/watch?v=ymyy84eiISY
 
 ## Inspiration
 
